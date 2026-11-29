@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munchies Smash Burgers — Digital Menu | Prishtinë</title>
+    <!-- Google Fonts: Anton for bold street-food display & Plus Jakarta Sans for clean legibility -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#111111',
+                        surface: '#1A1A1A',
+                        surfaceHover: '#222222',
+                        cheddar: '#FFB800',
+                        smash: '#FF4D00',
+                        offwhite: '#F9F9F9',
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar hiding for horizontal category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle street-food noise/grid texture overlay */
+        .hero-pattern {
+            background-color: #111111;
+            background-image: radial-gradient(rgba(255, 184, 0, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* Custom animations */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 0, 0.4); }
+            50% { box-shadow: 0 0 18px 4px rgba(255, 77, 0, 0.25); }
+        }
+        .glow-smash {
+            animation: pulseGlow 3s infinite;
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-offwhite font-sans antialiased selection:bg-cheddar selection:text-charcoal pb-28">
+
+    <!-- Top Announcement / Live Status Bar -->
+    <div class="bg-gradient-to-r from-smash via-[#FF6B00] to-cheddar text-charcoal text-xs sm:text-sm font-extrabold py-1.5 px-4 text-center tracking-wide">
+        <span id="open-status-banner">🔥 FRESH SMASHED DAILY IN PRISHTINË • CALL TO ORDER: 046 202 070</span>
+    </div>
+
+    <!-- Hero Header -->
+    <header class="hero-pattern border-b border-white/10 relative overflow-hidden">
+        <!-- Decorative glowing blobs -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-smash/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cheddar/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 pt-6 pb-8 sm:pt-10 sm:pb-10 relative z-10">
+            <!-- Top Row: Brand Mark & Language Switcher -->
+            <div class="flex items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <!-- Custom SVG Smash Burger Logo Emblem -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-cheddar to-smash p-0.5 shadow-lg shadow-smash/20 shrink-0">
+                        <div class="w-full h-full bg-charcoal rounded-[14px] flex items-center justify-center">
+                            <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Top Bun -->
+                                <path d="M12 26C12 16 20 10 32 10C44 10 52 16 52 26H12Z" fill="#FFB800"/>
+                                <!-- Sesame Seeds -->
+                                <ellipse cx="24" cy="17" rx="2" ry="1.2" transform="rotate(-20 24 17)" fill="#111111"/>
+                                <ellipse cx="33" cy="15" rx="2" ry="1.2" fill="#111111"/>
+                                <ellipse cx="41" cy="18" rx="2" ry="1.2" transform="rotate(20 41 18)" fill="#111111"/>
+                                <!-- Melted Cheddar Drip -->
+                                <path d="M10 29H54L49 36L43 31L36 38L29 31L21 37L15 31L10 29Z" fill="#FF4D00"/>
+                                <!-- Crispy Smashed Patty -->
+                                <rect x="9" y="37" width="46" height="7" rx="3.5" fill="#F9F9F9"/>
+                                <!-- Bottom Bun -->
+                                <path d="M13 47H51C51 51.5 47 54 42 54H22C17 54 13 51.5 13 47Z" fill="#FFB800"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="inline-block text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-cheddar bg-cheddar/10 border border-cheddar/30 px-2.5 py-0.5 rounded-full mb-1">
+                            SMASH IT! LOVE IT!
+                        </span>
+                        <h1 class="font-display text-3xl sm:text-5xl tracking-wide uppercase leading-none text-offwhite">
+                            MUNCHIES <span class="text-cheddar">SMASH BURGERS</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Language Toggle (EN / SQ) -->
+                <div class="flex items-center bg-surface border border-white/15 rounded-xl p-1 shrink-0">
+                    <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-cheddar text-charcoal">
+                        EN
+                    </button>
+                    <button id="lang-sq" onclick="setLanguage('sq')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-white/70 hover:text-white">
+                        SQ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Info Pills -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-6 text-xs sm:text-sm">
+                <a href="https://www.google.com/maps/place/Munchies+Smash+Burgers/@42.6553372,21.1575375,17z" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-surface hover:bg-surfaceHover border border-white/10 rounded-full px-3.5 py-2 transition">
+                    <span class="text-smash">📍</span>
+                    <span class="font-medium text-offwhite/90">Eqrem Qabej, Prishtinë 10000</span>
+                </a>
+                <a href="tel:046202070"
+                   class="inline-flex items-center gap-2 bg-surface hover:bg-surfaceHover border border-cheddar/40 rounded-full px-3.5 py-2 transition">
+                    <span class="text-cheddar">📞</span>
+                    <span class="font-bold text-cheddar">046 202 070</span>
+                </a>
+                <div class="inline-flex items-center gap-2 bg-surface border border-white/10 rounded-full px-3.5 py-2">
+                    <span class="text-emerald-400">🕒</span>
+                    <span class="text-offwhite/85" id="hours-pill">Mon–Sat: 10:00–00:00 • Sun: 16:00–00:00</span>
+                </div>
+            </div>
+
+            <!-- Live Search & Dietary/Tag Filters -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <!-- Search Input -->
+                <div class="md:col-span-5 relative">
+                    <svg class="w-5 h-5 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)"
+                           placeholder="Search burgers, fries, sauces, €..."
+                           class="w-full bg-surface border border-white/15 focus:border-cheddar focus:ring-2 focus:ring-cheddar/20 rounded-xl pl-11 pr-10 py-3 text-sm text-offwhite placeholder-white/40 outline-none transition">
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-xs font-bold bg-white/10 rounded-full w-5 h-5 items-center justify-center">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Dietary & Category Quick Filter Chips -->
+                <div class="md:col-span-7 flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="filter-chips">
+                    <button data-filter="all" onclick="setFilter('all')" class="filter-chip active shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-cheddar text-charcoal transition">
+                        All Menu
+                    </button>
+                    <button data-filter="popular" onclick="setFilter('popular')" class="filter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-surface border border-white/10 text-offwhite/80 hover:border-cheddar/50 transition">
+                        🔥 Popular
+                    </button>
+                    <button data-filter="spicy" onclick="setFilter('spicy')" class="filter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-surface border border-white/10 text-offwhite/80 hover:border-smash/50 transition">
+                        🌶️ Spicy
+                    </button>
+                    <button data-filter="beef" onclick="setFilter('beef')" class="filter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-surface border border-white/10 text-offwhite/80 hover:border-cheddar/50 transition">
+                        🥩 100% Beef
+                    </button>
+                    <button data-filter="chicken" onclick="setFilter('chicken')" class="filter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-surface border border-white/10 text-offwhite/80 hover:border-cheddar/50 transition">
+                        🍗 Chicken
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Category Navigation Bar -->
+    <nav class="sticky top-0 z-30 bg-charcoal/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+        <div class="max-w-6xl mx-auto px-4">
+            <div id="category-nav" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-3">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Menu Content -->
+    <main class="max-w-6xl mx-auto px-4 pt-6 sm:pt-8 space-y-12" id="menu-container">
+        <!-- Interactive Single vs. Double Comparison Banner -->
+        <section class="bg-gradient-to-r from-surface via-[#201914] to-surface border border-cheddar/25 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-cheddar/15 border border-cheddar/30 flex items-center justify-center text-2xl shrink-0">
+                    🍔
+                </div>
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl tracking-wide text-cheddar uppercase" id="size-guide-title">
+                        SINGLE (75G) VS. DOUBLE (150G) SMASH
+                    </h2>
+                    <p class="text-xs sm:text-sm text-white/70" id="size-guide-desc">
+                        Compare patty sizes & prices side-by-side or highlight your preferred size below.
+                    </p>
+                </div>
+            </div>
+            <!-- Quick Highlight Toggle -->
+            <div class="flex items-center bg-charcoal p-1 rounded-xl border border-white/10 w-full sm:w-auto">
+                <button onclick="setBurgerFocus('all')" id="focus-all" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold bg-cheddar text-charcoal transition">
+                    Both Sizes
+                </button>
+                <button onclick="setBurgerFocus('double')" id="focus-double" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold text-white/75 hover:text-white transition">
+                    Double (150g)
+                </button>
+                <button onclick="setBurgerFocus('single')" id="focus-single" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold text-white/75 hover:text-white transition">
+                    Single (75g)
+                </button>
+            </div>
+        </section>
+
+        <!-- Menu Sections Container -->
+        <div id="sections-wrapper" class="space-y-12"></div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-surface rounded-3xl border border-white/10">
+            <div class="text-5xl mb-3">🍔</div>
+            <h3 class="font-display text-2xl text-cheddar tracking-wide mb-1">NO ITEMS MATCH YOUR FILTER</h3>
+            <p class="text-sm text-white/60 mb-5">Try searching for "Premium", "Picante", "Combo", or clear your filters.</p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 bg-cheddar text-charcoal font-extrabold text-sm rounded-xl hover:bg-amber-400 transition">
+                Show Full Menu
+            </button>
+        </div>
+    </main>
+
+    <!-- Restaurant Footer -->
+    <footer class="mt-16 border-t border-white/10 bg-surface/60">
+        <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="font-display text-2xl tracking-wide text-offwhite mb-2">
+                    MUNCHIES <span class="text-cheddar">SMASH BURGERS</span>
+                </div>
+                <p class="text-sm text-white/65 leading-relaxed mb-4">
+                    Hand-smashed fresh patties seared on high heat for crispy lacy edges and juicy centers. Prishtinë's favorite street-food burger spot.
+                </p>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-smash bg-smash/10 border border-smash/30 px-3 py-1 rounded-full">
+                    SMASH IT! LOVE IT!
+                </span>
+            </div>
+
+            <div>
+                <h4 class="font-display text-lg tracking-wider text-cheddar uppercase mb-3">LOCATION & HOURS</h4>
+                <ul class="space-y-2 text-sm text-white/80">
+                    <li>📍 Eqrem Qabej, Prishtinë 10000</li>
+                    <li>🕒 Mon – Sat: 10:00 AM – 12:00 AM</li>
+                    <li>🕒 Sunday: 4:00 PM – 12:00 AM</li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col justify-between">
+                <div>
+                    <h4 class="font-display text-lg tracking-wider text-cheddar uppercase mb-3">FAST PHONE ORDER</h4>
+                    <p class="text-xs text-white/60 mb-3">Ready to order? Tap below to call our kitchen directly.</p>
+                </div>
+                <a href="tel:046202070" class="inline-flex items-center justify-center gap-2.5 w-full bg-gradient-to-r from-smash to-cheddar text-charcoal font-extrabold py-3.5 px-5 rounded-2xl shadow-lg hover:brightness-110 transition text-base">
+                    <span>📞 Call 046 202 070</span>
+                </a>
+            </div>
+        </div>
+        <div class="border-t border-white/5 py-4 text-center text-xs text-white/40">
+            © 2026 Munchies Smash Burgers Prishtinë • 
+        </div>
+    </footer>
+
+    <!-- Floating Bottom Order / Price Estimator Bar -->
+    <div id="tray-bar" class="fixed bottom-0 inset-x-0 z-40 p-3 sm:p-4 pointer-events-none transition-transform duration-300 translate-y-full">
+        <div class="max-w-3xl mx-auto pointer-events-auto">
+            <button onclick="openTrayModal()" class="w-full bg-gradient-to-r from-cheddar via-[#FF9900] to-smash text-charcoal rounded-2xl p-3.5 sm:px-6 sm:py-4 shadow-2xl shadow-black/80 flex items-center justify-between gap-4 hover:brightness-105 active:scale-[0.99] transition">
+                <div class="flex items-center gap-3">
+                    <span id="tray-count-badge" class="bg-charcoal text-cheddar font-extrabold text-sm w-8 h-8 rounded-xl flex items-center justify-center">
+                        0
+                    </span>
+                    <div class="text-left">
+                        <div class="font-extrabold text-sm sm:text-base leading-tight" id="tray-bar-label">View Your Price Estimator</div>
+                        <div class="text-xs font-semibold text-charcoal/80" id="tray-bar-sub">Tap to review items or call order</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="tray-total-price" class="font-display text-2xl sm:text-3xl tracking-wide">€0.00</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+                    </svg>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide-Up Order / Price Estimator Modal -->
+    <div id="tray-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeTrayModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Sheet -->
+        <div class="absolute bottom-0 inset-x-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-full md:max-w-lg bg-surface border-t md:border border-white/15 rounded-t-3xl md:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-charcoal/60">
+                <div>
+                    <h3 class="font-display text-2xl tracking-wide text-cheddar uppercase" id="modal-title">YOUR ORDER ESTIMATOR</h3>
+                    <p class="text-xs text-white/60" id="modal-subtitle">Calculate your bill & copy or call to order</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearTray()" class="text-xs font-bold text-smash hover:bg-smash/10 px-2.5 py-1.5 rounded-lg transition">
+                        Clear All
+                    </button>
+                    <button onclick="closeTrayModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tray Items List -->
+            <div id="tray-items-list" class="p-5 overflow-y-auto space-y-3 flex-1">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Toast Notification for Copy -->
+            <div id="copy-toast" class="hidden mx-5 mb-2 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold px-3.5 py-2 rounded-xl text-center">
+                ✓ Order summary copied to clipboard!
+            </div>
+
+            <!-- Modal Footer / Totals & Actions -->
+            <div class="p-5 border-t border-white/10 bg-charcoal space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-white/75">Estimated Total</span>
+                    <span id="modal-total" class="font-display text-3xl text-cheddar tracking-wide">€0.00</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                   
+                    <a href="tel:046202070" class="flex items-center justify-center gap-2 bg-gradient-to-r from-smash to-cheddar text-charcoal font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-lg hover:brightness-110 transition">
+                        <span>📞 Call 046 202 070</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Data & Interactive Logic -->
+    <script>
+        // Complete, exact menu dataset for Munchies Smash Burgers
+        const MENU_CATEGORIES = [
+            {
+                id: 'most-ordered',
+                titleEn: 'Most Ordered',
+                titleSq: 'Më të Porositurat',
+                icon: '🔥',
+                subtitleEn: 'Prishtinë customer favorites — smashed fresh to order',
+                subtitleSq: 'Të preferuarat e klientëve në Prishtinë',
+                items: [
+                    {
+                        id: 'mo-1',
+                        name: 'Premium Cheese Double',
+                        price: 5.50,
+                        descEn: 'Brioche bun, Home Sauce, 150g fresh beef, onions, pickles, cheddar.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 150g mish viçi i freskët, qepë, tranguj turshi, djathë cheddar.',
+                        badges: ['popular'],
+                        tags: ['popular', 'beef'],
+                        sizeType: 'double',
+                        compareNote: 'Single €4.40',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'mo-2',
+                        name: 'Premium Cheese Single',
+                        price: 4.40,
+                        descEn: 'Brioche bun, Home Sauce, 75g fresh beef, onions, pickles, cheddar.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 75g mish viçi i freskët, qepë, tranguj turshi, djathë cheddar.',
+                        badges: ['popular'],
+                        tags: ['popular', 'beef'],
+                        sizeType: 'single',
+                        compareNote: 'Double €5.50',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'mo-3',
+                        name: 'Loaded French Fries Smashed',
+                        price: 4.40,
+                        descEn: 'Crispy french fries topped with smashed beef pieces and signature Home Sauce.',
+                        descSq: 'Patate të skuqura krokante me copa mishi të shtypur (smashed) dhe Salcë Shtëpie.',
+                        badges: ['popular'],
+                        tags: ['popular', 'beef'],
+                        iconType: 'fries'
+                    },
+                    {
+                        id: 'mo-4',
+                        name: 'French Fries Regular',
+                        price: 2.50,
+                        descEn: 'Golden crispy classic fries.',
+                        descSq: 'Patate të skuqura klasike krokante të arta.',
+                        badges: ['popular'],
+                        tags: ['popular'],
+                        iconType: 'fries'
+                    },
+                    {
+                        id: 'mo-5',
+                        name: 'Munch Sauce',
+                        price: 0.50,
+                        descEn: 'Signature house smash burger sauce.',
+                        descSq: 'Salca origjinale e shtëpisë për smash burger.',
+                        badges: ['popular'],
+                        tags: ['popular'],
+                        iconType: 'sauce'
+                    }
+                ]
+            },
+            {
+                id: 'burger-combos',
+                titleEn: 'Burger Combos',
+                titleSq: 'Kombo Burger',
+                icon: '🍟',
+                subtitleEn: 'Complete meal: Includes 1x Double Smash Burger, 1x Coca-Cola & 1x French Fries',
+                subtitleSq: 'Vak i plotë: Përfshin 1x Burger Double, 1x Coca-Cola & 1x Patate',
+                items: [
+                    {
+                        id: 'bc-1',
+                        name: 'Chicken Combo',
+                        price: 9.15,
+                        descEn: '1x Chicken Smashed Double, 1x Coca-Cola, 1x French Fries.',
+                        descSq: '1x Chicken Smashed Double, 1x Coca-Cola, 1x Patate të skuqura.',
+                        badges: ['combo'],
+                        tags: ['chicken'],
+                        iconType: 'combo'
+                    },
+                    {
+                        id: 'bc-2',
+                        name: 'Premium Combo',
+                        price: 9.65,
+                        descEn: '1x Premium Cheese Smashed Double, 1x Coca-Cola, 1x French Fries.',
+                        descSq: '1x Premium Cheese Smashed Double, 1x Coca-Cola, 1x Patate të skuqura.',
+                        badges: ['popular', 'combo'],
+                        tags: ['popular', 'beef'],
+                        iconType: 'combo'
+                    },
+                    {
+                        id: 'bc-3',
+                        name: 'La Picante Combo',
+                        price: 9.65,
+                        descEn: '1x La Picante Smashed Double, 1x Coca-Cola, 1x French Fries Regular.',
+                        descSq: '1x La Picante Smashed Double, 1x Coca-Cola, 1x Patate të skuqura Regular.',
+                        badges: ['spicy', 'combo'],
+                        tags: ['spicy', 'beef'],
+                        iconType: 'combo'
+                    },
+                    {
+                        id: 'bc-4',
+                        name: 'Oklahoma Combo',
+                        price: 10.00,
+                        descEn: '1x Oklahoma Smashed Double, 1x Coca-Cola, 1x French Fries.',
+                        descSq: '1x Oklahoma Smashed Double, 1x Coca-Cola, 1x Patate të skuqura.',
+                        badges: ['spicy', 'combo'],
+                        tags: ['spicy', 'beef'],
+                        iconType: 'combo'
+                    },
+                    {
+                        id: 'bc-5',
+                        name: 'Ham Combo',
+                        price: 10.10,
+                        descEn: '1x Premium Ham Smashed Double, 1x Coca-Cola, 1x French Fries.',
+                        descSq: '1x Premium Ham Smashed Double, 1x Coca-Cola, 1x Patate të skuqura.',
+                        badges: ['combo'],
+                        tags: ['beef'],
+                        iconType: 'combo'
+                    }
+                ]
+            },
+            {
+                id: 'group-combos',
+                titleEn: 'Group Combos',
+                titleSq: 'Kombo për Grup',
+                icon: '🎉',
+                subtitleEn: 'Share the smash — bundle deals for 2 to 4 people',
+                subtitleSq: 'Ndaje shijen — oferta për 2 deri në 4 persona',
+                items: [
+                    {
+                        id: 'gc-1',
+                        name: 'Double Trouble',
+                        price: 15.50,
+                        descEn: '2x Premium Cheese Double, 2x French Fries Small, 2x Coca-Cola, 2x Sauces of your choice.',
+                        descSq: '2x Premium Cheese Double, 2x Patate të vogla, 2x Coca-Cola, 2x Salca sipas dëshirës.',
+                        badges: ['for2'],
+                        tags: ['beef'],
+                        iconType: 'group'
+                    },
+                    {
+                        id: 'gc-2',
+                        name: 'The Hot Duo',
+                        price: 17.00,
+                        descEn: '2x La Picante Smashed Double, 2x French Fries Small, 2x Coca-Cola, 2x Sauces of your choice.',
+                        descSq: '2x La Picante Smashed Double, 2x Patate të vogla, 2x Coca-Cola, 2x Salca sipas dëshirës.',
+                        badges: ['spicy'],
+                        tags: ['spicy', 'beef'],
+                        iconType: 'group'
+                    },
+                    {
+                        id: 'gc-3',
+                        name: 'Family Combo',
+                        price: 29.99,
+                        originalPrice: 35.00,
+                        descEn: '2x Premium Double Cheese, 2x La Picante Smashed, 1x French Fries, 1x Chicken Nuggets, 1x Coca-Cola 1.25L.',
+                        descSq: '2x Premium Double Cheese, 2x La Picante Smashed, 1x Patate, 1x Chicken Nuggets, 1x Coca-Cola 1.25L.',
+                        badges: ['best-value', 'spicy'],
+                        tags: ['popular', 'spicy', 'beef', 'chicken'],
+                        iconType: 'group'
+                    }
+                ]
+            },
+            {
+                id: 'double-smash',
+                titleEn: 'Double Smash Burgers',
+                titleSq: 'Double Smash Burger (150g)',
+                icon: '🍔',
+                subtitleEn: 'Two crispy-edged smashed patties (150g beef / 160g chicken) stacked with melted cheddar',
+                subtitleSq: 'Dy qofte të shtypura (150g viç / 160g pulë) me djathë cheddar të shkrirë',
+                items: [
+                    {
+                        id: 'ds-1',
+                        name: 'Classic Smashed Double',
+                        price: 4.40,
+                        descEn: 'Burger bun, 150g fresh beef, Home Sauce, caramelized onions, pickles, cheddar.',
+                        descSq: 'Simite burgeri, 150g mish viçi i freskët, Salcë Shtëpie, qepë të karamelizuara, tranguj turshi, cheddar.',
+                        badges: ['double'],
+                        tags: ['beef'],
+                        sizeType: 'double',
+                        compareNote: 'Single €3.30',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ds-2',
+                        name: 'Chicken Smashed Double',
+                        price: 5.00,
+                        descEn: 'Burger bun, 160g crispy chicken, mayo, fresh tomato, iceberg lettuce.',
+                        descSq: 'Simite burgeri, 160g mish pule krokant, majonezë, domate e freskët, sallatë iceberg.',
+                        badges: ['double'],
+                        tags: ['chicken'],
+                        sizeType: 'double',
+                        compareNote: 'Single €3.90',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ds-3',
+                        name: 'Premium Cheese Double',
+                        price: 5.50,
+                        descEn: 'Brioche bun, Home Sauce, 150g fresh beef, onions, pickles, cheddar.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 150g mish viçi i freskët, qepë, tranguj turshi, cheddar.',
+                        badges: ['popular', 'double'],
+                        tags: ['popular', 'beef'],
+                        sizeType: 'double',
+                        compareNote: 'Single €4.40',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ds-4',
+                        name: 'La Picante Smashed Double',
+                        price: 5.50,
+                        descEn: 'Brioche bun, Home Sauce, 150g fresh beef, onions, jalapeños, cheddar.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 150g mish viçi i freskët, qepë, speca jalapeño, cheddar.',
+                        badges: ['spicy', 'double'],
+                        tags: ['spicy', 'beef'],
+                        sizeType: 'double',
+                        compareNote: 'Single €4.40',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ds-5',
+                        name: 'Oklahoma Smashed Double',
+                        price: 5.85,
+                        descEn: 'Brioche bun, Home Sauce, 150g fresh beef, tomato, pickles, cheddar, jalapeños, onions, iceberg lettuce.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 150g mish viçi i freskët, domate, tranguj turshi, cheddar, jalapeño, qepë, sallatë iceberg.',
+                        badges: ['spicy', 'double'],
+                        tags: ['spicy', 'beef'],
+                        sizeType: 'double',
+                        compareNote: 'Single €5.30',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ds-6',
+                        name: 'Premium Ham Smashed Double',
+                        price: 5.95,
+                        descEn: 'Brioche bun, Home Sauce, 150g fresh beef, cheddar, smoked ham, onions, pickles.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 150g mish viçi i freskët, cheddar, proshutë e tymosur, qepë, tranguj turshi.',
+                        badges: ['double'],
+                        tags: ['beef'],
+                        sizeType: 'double',
+                        compareNote: 'Single €5.40',
+                        iconType: 'burger'
+                    }
+                ]
+            },
+            {
+                id: 'single-smash',
+                titleEn: 'Single Smash Burgers',
+                titleSq: 'Single Smash Burger (75g)',
+                icon: '🥩',
+                subtitleEn: 'Lighter bite with full smashed flavor (75g fresh beef / 80g chicken)',
+                subtitleSq: 'Porcion më i lehtë me shije të plotë (75g viç i freskët / 80g pulë)',
+                items: [
+                    {
+                        id: 'ss-1',
+                        name: 'Classic Smashed Single',
+                        price: 3.30,
+                        descEn: 'Burger bun, 75g fresh beef, Home Sauce, caramelized onions, pickles, cheddar.',
+                        descSq: 'Simite burgeri, 75g mish viçi i freskët, Salcë Shtëpie, qepë të karamelizuara, tranguj turshi, cheddar.',
+                        badges: ['single'],
+                        tags: ['beef'],
+                        sizeType: 'single',
+                        compareNote: 'Double €4.40',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ss-2',
+                        name: 'Chicken Smashed Single',
+                        price: 3.90,
+                        descEn: 'Burger bun, 80g chicken, mayo, fresh tomato, iceberg lettuce.',
+                        descSq: 'Simite burgeri, 80g mish pule, majonezë, domate e freskët, sallatë iceberg.',
+                        badges: ['single'],
+                        tags: ['chicken'],
+                        sizeType: 'single',
+                        compareNote: 'Double €5.00',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ss-3',
+                        name: 'Premium Cheese Single',
+                        price: 4.40,
+                        descEn: 'Brioche bun, Home Sauce, 75g fresh beef, onions, pickles, cheddar.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 75g mish viçi i freskët, qepë, tranguj turshi, cheddar.',
+                        badges: ['popular', 'single'],
+                        tags: ['popular', 'beef'],
+                        sizeType: 'single',
+                        compareNote: 'Double €5.50',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ss-4',
+                        name: 'La Picante Smashed Single',
+                        price: 4.40,
+                        descEn: 'Brioche bun, Home Sauce, 75g fresh beef, onions, jalapeños, cheddar.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 75g mish viçi i freskët, qepë, speca jalapeño, cheddar.',
+                        badges: ['spicy', 'single'],
+                        tags: ['spicy', 'beef'],
+                        sizeType: 'single',
+                        compareNote: 'Double €5.50',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ss-5',
+                        name: 'Oklahoma Smashed Single',
+                        price: 5.30,
+                        descEn: 'Brioche bun, Home Sauce, 75g fresh beef, tomato, pickles, cheddar, jalapeños, onions, iceberg lettuce.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 75g mish viçi i freskët, domate, tranguj turshi, cheddar, jalapeño, qepë, sallatë iceberg.',
+                        badges: ['spicy', 'single'],
+                        tags: ['spicy', 'beef'],
+                        sizeType: 'single',
+                        compareNote: 'Double €5.85',
+                        iconType: 'burger'
+                    },
+                    {
+                        id: 'ss-6',
+                        name: 'Premium Ham Smashed Single',
+                        price: 5.40,
+                        descEn: 'Brioche bun, Home Sauce, 75g fresh beef, cheddar, smoked ham, onions, pickles.',
+                        descSq: 'Simite Brioche, Salcë Shtëpie, 75g mish viçi i freskët, cheddar, proshutë e tymosur, qepë, tranguj turshi.',
+                        badges: ['single'],
+                        tags: ['beef'],
+                        sizeType: 'single',
+                        compareNote: 'Double €5.95',
+                        iconType: 'burger'
+                    }
+                ]
+            },
+            {
+                id: 'sides',
+                titleEn: 'Sides',
+                titleSq: 'Anësore',
+                icon: '🍗',
+                subtitleEn: 'Crispy golden fries, loaded toppings, nuggets & wings',
+                subtitleSq: 'Patate krokante, nuggets dhe krahë pule',
+                items: [
+                    {
+                        id: 'sd-1',
+                        name: 'French Fries Small',
+                        price: 1.40,
+                        descEn: 'Crispy golden fries, snack size.',
+                        descSq: 'Patate të skuqura krokante, porcion i vogël.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'fries'
+                    },
+                    {
+                        id: 'sd-2',
+                        name: 'French Fries Regular',
+                        price: 2.50,
+                        descEn: 'Generous portion of crispy golden fries.',
+                        descSq: 'Porcion i bollshëm me patate të skuqura krokante.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'fries'
+                    },
+                    {
+                        id: 'sd-3',
+                        name: 'Chicken Nuggets',
+                        price: 3.30,
+                        descEn: 'Crispy bite-sized golden chicken nuggets.',
+                        descSq: 'Copëza krokante pule të skuqura.',
+                        badges: [],
+                        tags: ['chicken'],
+                        iconType: 'chicken'
+                    },
+                    {
+                        id: 'sd-4',
+                        name: 'Loaded French Fries Smashed',
+                        price: 4.40,
+                        descEn: 'French fries loaded with smashed meat pieces and Home Sauce on top.',
+                        descSq: 'Patate të skuqura të mbushura me copa mishi smashed dhe Salcë Shtëpie sipër.',
+                        badges: ['popular'],
+                        tags: ['popular', 'beef'],
+                        iconType: 'fries'
+                    },
+                    {
+                        id: 'sd-5',
+                        name: 'Chicken Wings',
+                        price: 4.70,
+                        descEn: 'Crispy seasoned chicken wings.',
+                        descSq: 'Krahë pule krokantë me erëza.',
+                        badges: [],
+                        tags: ['chicken'],
+                        iconType: 'chicken'
+                    }
+                ]
+            },
+            {
+                id: 'sauces',
+                titleEn: 'Sauces',
+                titleSq: 'Salca',
+                icon: '🥣',
+                subtitleEn: 'Dip your fries or add extra drizzle — €0.50 each',
+                subtitleSq: 'Shto shije ekstra — €0.50 secila',
+                items: [
+                    {
+                        id: 'sc-1',
+                        name: 'Munch Sauce',
+                        price: 0.50,
+                        descEn: 'Signature creamy tangy house sauce.',
+                        descSq: 'Salca kremoze dhe pikante e shtëpisë.',
+                        badges: ['popular'],
+                        tags: ['popular'],
+                        iconType: 'sauce'
+                    },
+                    {
+                        id: 'sc-2',
+                        name: 'Andalouse Sauce',
+                        price: 0.50,
+                        descEn: 'Creamy Belgian-style pepper & tomato sauce.',
+                        descSq: 'Salcë kremoze belge me speca dhe domate.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'sauce'
+                    },
+                    {
+                        id: 'sc-3',
+                        name: 'BBQ Smoke Honey Sauce',
+                        price: 0.50,
+                        descEn: 'Sweet & smoky honey barbecue glaze.',
+                        descSq: 'Salcë barbecue e ëmbël me mjaltë dhe aromë tymi.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'sauce'
+                    },
+                    {
+                        id: 'sc-4',
+                        name: 'Garlic Mayo Sauce',
+                        price: 0.50,
+                        descEn: 'Rich roasted garlic mayonnaise.',
+                        descSq: 'Majonezë e pasur me hudhër të pjekur.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'sauce'
+                    },
+                    {
+                        id: 'sc-5',
+                        name: 'Ketchup',
+                        price: 0.50,
+                        descEn: 'Classic tomato ketchup.',
+                        descSq: 'Keçap klasik domatesh.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'sauce'
+                    },
+                    {
+                        id: 'sc-6',
+                        name: 'Mayonnaise',
+                        price: 0.50,
+                        descEn: 'Smooth creamy mayonnaise.',
+                        descSq: 'Majonezë e butë kremoze.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'sauce'
+                    }
+                ]
+            },
+            {
+                id: 'drinks',
+                titleEn: 'Drinks',
+                titleSq: 'Pije',
+                icon: '🥤',
+                subtitleEn: 'Ice-cold refreshments to pair with your smash burger',
+                subtitleSq: 'Pije të ftohta freskuese',
+                items: [
+                    {
+                        id: 'dr-1',
+                        name: 'Ujë / Water',
+                        price: 1.10,
+                        descEn: 'Still bottled water.',
+                        descSq: 'Ujë natyral në shishe.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'drink'
+                    },
+                    {
+                        id: 'dr-2',
+                        name: 'Coca-Cola',
+                        price: 1.65,
+                        descEn: 'Chilled 330ml can/bottle.',
+                        descSq: 'E ftohtë 330ml.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'drink'
+                    },
+                    {
+                        id: 'dr-3',
+                        name: 'Coca-Cola Zero',
+                        price: 1.65,
+                        descEn: 'Sugar-free chilled 330ml.',
+                        descSq: 'Pa sheqer, e ftohtë 330ml.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'drink'
+                    },
+                    {
+                        id: 'dr-4',
+                        name: 'Ice Tea',
+                        price: 1.65,
+                        descEn: 'Refreshing chilled peach/lemon ice tea.',
+                        descSq: 'Çaj i ftohtë freskues pjeshkë/limon.',
+                        badges: [],
+                        tags: [],
+                        iconType: 'drink'
+                    }
+                ]
+            }
+        ];
+
+        // App State
+        let currentLang = 'en';
+        let activeFilter = 'all';
+        let searchQuery = '';
+        let burgerSizeFocus = 'all'; // 'all' | 'double' | 'single'
+        let tray = {}; // { itemId: { item, qty } }
+
+        // Custom SVG Icons per food type
+        function getFoodSVG(type) {
+            switch (type) {
+                case 'burger':
+                    return `<svg class="w-6 h-6 text-cheddar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 10C4 6.5 7.5 4 12 4C16.5 4 20 6.5 20 10H4Z" fill="#FFB800" fill-opacity="0.2"/>
+                        <path d="M3 13H21" stroke="#FF4D00" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M5 16H19C19 18.2 17.2 20 15 20H9C6.8 20 5 18.2 5 16Z"/>
+                    </svg>`;
+                case 'combo':
+                case 'group':
+                    return `<svg class="w-6 h-6 text-smash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="8" width="11" height="12" rx="2" fill="#FF4D00" fill-opacity="0.2"/>
+                        <path d="M16 6H21L20 20H17L16 6Z" stroke="#FFB800"/>
+                        <path d="M18.5 3V6" stroke="#FFB800" stroke-linecap="round"/>
+                    </svg>`;
+                case 'fries':
+                    return `<svg class="w-6 h-6 text-cheddar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 10H18L16.5 20H7.5L6 10Z" fill="#FFB800" fill-opacity="0.2"/>
+                        <path d="M8 10V5M11 10V4M14 10V5M16 10V6" stroke="#FFB800" stroke-linecap="round"/>
+                    </svg>`;
+                case 'chicken':
+                    return `<svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.5 5.5C16.9853 5.5 19 7.51472 19 10C19 12.4853 16.9853 14.5 14.5 14.5C13.3 14.5 12.2 14 11.4 13.2L7.5 17.1C6.7 17.9 5.4 17.9 4.6 17.1C3.8 16.3 3.8 15 4.6 14.2L8.5 10.3C7.7 9.5 7.2 8.4 7.2 7.2C7.2 6.2 8 5.5 9 5.5H14.5Z" fill="#FFB800" fill-opacity="0.2"/>
+                    </svg>`;
+                case 'sauce':
+                    return `<svg class="w-6 h-6 text-smash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 11H18L16.5 18H7.5L6 11Z" fill="#FF4D00" fill-opacity="0.25"/>
+                        <path d="M7 11C8.5 9 15.5 9 17 11" stroke="#FFB800" stroke-linecap="round"/>
+                    </svg>`;
+                default:
+                    return `<svg class="w-6 h-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="7" y="6" width="10" height="14" rx="2" fill="#38BDF8" fill-opacity="0.15"/>
+                        <path d="M12 6V3L15 2" stroke="#FFB800" stroke-linecap="round"/>
+                    </svg>`;
+            }
+        }
+
+        // Badge Renderer
+        function renderBadges(badges) {
+            if (!badges || badges.length === 0) return '';
+            return badges.map(b => {
+                if (b === 'popular') {
+                    return `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-cheddar/15 text-cheddar border border-cheddar/30">🔥 Popular</span>`;
+                }
+                if (b === 'spicy') {
+                    return `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-smash/20 text-[#FF783E] border border-smash/40">🌶️ Spicy</span>`;
+                }
+                if (b === 'best-value') {
+                    return `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">⭐ Best Value</span>`;
+                }
+                if (b === 'double') {
+                    return `<span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/10 text-white/80">150g Double</span>`;
+                }
+                if (b === 'single') {
+                    return `<span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/10 text-white/70">75g Single</span>`;
+                }
+                if (b === 'combo') {
+                    return `<span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-cheddar/10 text-cheddar/90">Meal Deal</span>`;
+                }
+                if (b === 'for2') {
+                    return `<span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/10 text-white/80">For 2</span>`;
+                }
+                return '';
+            }).join('');
+        }
+
+        // Format currency in Euros
+        function formatEuro(amount) {
+            return '€' + amount.toFixed(2);
+        }
+
+        // Render Category Navigation Pills
+        function renderCategoryNav() {
+            const nav = document.getElementById('category-nav');
+            nav.innerHTML = MENU_CATEGORIES.map((cat, idx) => {
+                const title = currentLang === 'en' ? cat.titleEn : cat.titleSq;
+                return `
+                    <a href="#cat-${cat.id}" data-nav-id="cat-${cat.id}"
+                       class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${idx === 0 ? 'bg-cheddar text-charcoal border-cheddar' : 'bg-surface text-offwhite/80 border-white/10 hover:border-white/25'}">
+                        <span>${cat.icon}</span>
+                        <span>${title}</span>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // Render Menu Sections & Cards
+        function renderMenu() {
+            const wrapper = document.getElementById('sections-wrapper');
+            const emptyState = document.getElementById('empty-state');
+            let totalVisibleItems = 0;
+
+            const sectionsHTML = MENU_CATEGORIES.map(cat => {
+                // Filter items inside category
+                const filteredItems = cat.items.filter(item => {
+                    // Tag filter
+                    if (activeFilter !== 'all' && !item.tags.includes(activeFilter)) {
+                        return false;
+                    }
+                    // Burger size focus filter (only applies to burger items with sizeType)
+                    if (burgerSizeFocus !== 'all' && item.sizeType && item.sizeType !== burgerSizeFocus) {
+                        return false;
+                    }
+                    // Search query
+                    if (searchQuery.trim() !== '') {
+                        const q = searchQuery.toLowerCase();
+                        const matchName = item.name.toLowerCase().includes(q);
+                        const matchDesc = item.descEn.toLowerCase().includes(q) || item.descSq.toLowerCase().includes(q);
+                        const matchPrice = item.price.toFixed(2).includes(q);
+                        return matchName || matchDesc || matchPrice;
+                    }
+                    return true;
+                });
+
+                if (filteredItems.length === 0) return '';
+                totalVisibleItems += filteredItems.length;
+
+                const catTitle = currentLang === 'en' ? cat.titleEn : cat.titleSq;
+                const catSub = currentLang === 'en' ? cat.subtitleEn : cat.subtitleSq;
+
+                const cardsHTML = filteredItems.map(item => {
+                    const desc = currentLang === 'en' ? item.descEn : item.descSq;
+                    const qtyInTray = tray[item.id] ? tray[item.id].qty : 0;
+                    const isBestValue = item.badges && item.badges.includes('best-value');
+
+                    return `
+                        <article class="group relative bg-surface hover:bg-surfaceHover border ${isBestValue ? 'border-cheddar/60 glow-smash' : 'border-white/10 hover:border-cheddar/40'} rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
+                            <div>
+                                <!-- Top Row: Icon + Badges + Price -->
+                                <div class="flex items-start justify-between gap-3 mb-3">
+                                    <div class="flex items-center gap-2.5 flex-wrap">
+                                        <div class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 flex items-center justify-center shrink-0">
+                                            ${getFoodSVG(item.iconType)}
+                                        </div>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${renderBadges(item.badges)}
+                                        </div>
+                                    </div>
+
+                                    <!-- High-Contrast Price Tag -->
+                                    <div class="text-right shrink-0">
+                                        ${item.originalPrice ? `<span class="block text-xs font-bold text-white/40 line-through">${formatEuro(item.originalPrice)}</span>` : ''}
+                                        <span class="inline-block font-display text-2xl sm:text-3xl tracking-wide text-cheddar leading-none">
+                                            ${formatEuro(item.price)}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Title & Description -->
+                                <h3 class="font-extrabold text-base sm:text-lg text-offwhite group-hover:text-cheddar transition-colors mb-1.5">
+                                    ${item.name}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-white/65 leading-relaxed mb-4">
+                                    ${desc}
+                                </p>
+                            </div>
+
+                            <!-- Card Footer: Size Comparison Note + Interactive Estimator Controls -->
+                            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                                <div>
+                                    ${item.compareNote
+                                        ? `<span class="text-[11px] font-semibold text-white/50 bg-charcoal px-2.5 py-1 rounded-lg border border-white/5">${item.compareNote}</span>`
+                                        : `<span class="text-[11px] font-medium text-white/40">${catTitle}</span>`
+                                    }
+                                </div>
+
+                                <!-- Add / Quantity Stepper -->
+                                ${qtyInTray === 0 ? `
+                                    <button onclick="addToTray('${item.id}')"
+                                            class="inline-flex items-center gap-1.5 bg-charcoal hover:bg-cheddar text-offwhite hover:text-charcoal border border-white/15 hover:border-cheddar font-extrabold text-xs px-3.5 py-2 rounded-xl transition-all active:scale-95">
+                                        <span class="text-base leading-none">+</span>
+                                        <span>${currentLang === 'en' ? 'Add' : 'Shto'}</span>
+                                    </button>
+                                ` : `
+                                    <div class="inline-flex items-center bg-cheddar text-charcoal rounded-xl p-0.5 font-extrabold text-xs shadow-md">
+                                        <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-black/15 transition text-base">−</button>
+                                        <span class="px-2.5 font-extrabold">${qtyInTray}</span>
+                                        <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-black/15 transition text-base">+</button>
+                                    </div>
+                                `}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                return `
+                    <section id="cat-${cat.id}" class="menu-section scroll-mt-20">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-5 pb-3 border-b border-white/10">
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-2xl">${cat.icon}</span>
+                                    <h2 class="font-display text-2xl sm:text-4xl tracking-wide uppercase text-offwhite">
+                                        ${catTitle}
+                                    </h2>
+                                    <span class="text-xs font-extrabold text-cheddar bg-cheddar/10 border border-cheddar/25 px-2.5 py-0.5 rounded-full">
+                                        ${filteredItems.length}
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-white/60 mt-1">${catSub}</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                            ${cardsHTML}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            wrapper.innerHTML = sectionsHTML;
+
+            if (totalVisibleItems === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Helper to find an item object by ID
+        function findItemById(id) {
+            for (const cat of MENU_CATEGORIES) {
+                const found = cat.items.find(i => i.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        // Tray / Estimator Functions
+        function addToTray(itemId) {
+            const item = findItemById(itemId);
+            if (!item) return;
+            if (!tray[itemId]) {
+                tray[itemId] = { item, qty: 1 };
+            } else {
+                tray[itemId].qty += 1;
+            }
+            renderMenu();
+            updateTrayUI();
+        }
+
+        function updateQty(itemId, delta) {
+            if (!tray[itemId]) return;
+            tray[itemId].qty += delta;
+            if (tray[itemId].qty <= 0) {
+                delete tray[itemId];
+            }
+            renderMenu();
+            updateTrayUI();
+        }
+
+        function clearTray() {
+            tray = {};
+            renderMenu();
+            updateTrayUI();
+            closeTrayModal();
+        }
+
+        function updateTrayUI() {
+            const entries = Object.values(tray);
+            const totalCount = entries.reduce((sum, entry) => sum + entry.qty, 0);
+            const totalPrice = entries.reduce((sum, entry) => sum + (entry.item.price * entry.qty), 0);
+
+            const trayBar = document.getElementById('tray-bar');
+            const countBadge = document.getElementById('tray-count-badge');
+            const totalPriceEl = document.getElementById('tray-total-price');
+            const modalTotalEl = document.getElementById('modal-total');
+            const listEl = document.getElementById('tray-items-list');
+
+            countBadge.textContent = totalCount;
+            totalPriceEl.textContent = formatEuro(totalPrice);
+            modalTotalEl.textContent = formatEuro(totalPrice);
+
+            if (totalCount > 0) {
+                trayBar.classList.remove('translate-y-full');
+            } else {
+                trayBar.classList.add('translate-y-full');
+            }
+
+            if (entries.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-sm text-white/50 py-8">Your estimator tray is empty. Tap "+ Add" on any menu item to calculate your bill.</p>`;
+            } else {
+                listEl.innerHTML = entries.map(({ item, qty }) => `
+                    <div class="flex items-center justify-between gap-3 bg-charcoal border border-white/10 rounded-2xl p-3.5">
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-offwhite truncate">${item.name}</div>
+                            <div class="text-xs text-cheddar font-semibold">${formatEuro(item.price)} each</div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <div class="inline-flex items-center bg-surface border border-white/15 rounded-xl p-0.5 text-xs font-extrabold">
+                                <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 flex items-center justify-center hover:text-cheddar">−</button>
+                                <span class="px-2">${qty}</span>
+                                <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 flex items-center justify-center hover:text-cheddar">+</button>
+                            </div>
+                            <span class="font-display text-lg text-offwhite w-14 text-right">
+                                ${formatEuro(item.price * qty)}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openTrayModal() {
+            document.getElementById('tray-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTrayModal() {
+            document.getElementById('tray-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Copy Order Summary using document.execCommand('copy') for iframe compatibility
+        function copyOrderSummary() {
+            const entries = Object.values(tray);
+            if (entries.length === 0) return;
+            const totalPrice = entries.reduce((sum, entry) => sum + (entry.item.price * entry.qty), 0);
+
+            const lines = [
+                '🍔 MUNCHIES SMASH BURGERS — ORDER SUMMARY',
+                '----------------------------------------',
+                ...entries.map(({ item, qty }) => `${qty}x ${item.name} — ${formatEuro(item.price * qty)}`),
+                '----------------------------------------',
+                `TOTAL: ${formatEuro(totalPrice)}`,
+                '📍 Eqrem Qabej, Prishtinë | 📞 046 202 070'
+            ];
+
+            const textArea = document.createElement('textarea');
+            textArea.value = lines.join('\n');
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copy-toast');
+                toast.classList.remove('hidden');
+                setTimeout(() => toast.classList.add('hidden'), 2500);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Filter & Search Handlers
+        function setFilter(filter) {
+            activeFilter = filter;
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'filter-chip active shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-cheddar text-charcoal transition';
+                } else {
+                    btn.className = 'filter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-surface border border-white/10 text-offwhite/80 hover:border-cheddar/50 transition';
+                }
+            });
+            renderMenu();
+        }
+
+        function setBurgerFocus(size) {
+            burgerSizeFocus = size;
+            ['all', 'double', 'single'].forEach(key => {
+                const btn = document.getElementById(`focus-${key}`);
+                if (key === size) {
+                    btn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold bg-cheddar text-charcoal transition';
+                } else {
+                    btn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold text-white/75 hover:text-white transition';
+                }
+            });
+            renderMenu();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            const clearBtn = document.getElementById('clear-search');
+            if (val.length > 0) {
+                clearBtn.classList.remove('hidden');
+                clearBtn.classList.add('flex');
+            } else {
+                clearBtn.classList.add('hidden');
+                clearBtn.classList.remove('flex');
+            }
+            renderMenu();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearch('');
+        }
+
+        function resetAllFilters() {
+            clearSearch();
+            setFilter('all');
+            setBurgerFocus('all');
+        }
+
+        // Language Toggle (English / Shqip)
+        function setLanguage(lang) {
+            currentLang = lang;
+            const btnEn = document.getElementById('lang-en');
+            const btnSq = document.getElementById('lang-sq');
+
+            if (lang === 'en') {
+                btnEn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-cheddar text-charcoal';
+                btnSq.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-white/70 hover:text-white';
+                document.getElementById('search-input').placeholder = 'Search burgers, fries, sauces, €...';
+                document.getElementById('size-guide-title').textContent = 'SINGLE (75G) VS. DOUBLE (150G) SMASH';
+                document.getElementById('size-guide-desc').textContent = 'Compare patty sizes & prices side-by-side or highlight your preferred size below.';
+            } else {
+                btnSq.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-cheddar text-charcoal';
+                btnEn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-white/70 hover:text-white';
+                document.getElementById('search-input').placeholder = 'Kërko burger, patate, salca, €...';
+                document.getElementById('size-guide-title').textContent = 'SINGLE (75G) VS. DOUBLE (150G) SMASH';
+                document.getElementById('size-guide-desc').textContent = 'Krahasoni madhësitë dhe çmimet ose filtroni madhësinë tuaj të preferuar.';
+            }
+            renderCategoryNav();
+            renderMenu();
+        }
+
+        // Scroll-Spy for Sticky Category Navigation
+        function initScrollSpy() {
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('.menu-section');
+                let currentId = '';
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top <= 140) {
+                        currentId = sec.id;
+                    }
+                });
+
+                if (currentId) {
+                    document.querySelectorAll('.cat-pill').forEach(pill => {
+                        if (pill.dataset.navId === currentId) {
+                            pill.className = 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border bg-cheddar text-charcoal border-cheddar';
+                            pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                        } else {
+                            pill.className = 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border bg-surface text-offwhite/80 border-white/10 hover:border-white/25';
+                        }
+                    });
+                }
+            }, { passive: true });
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategoryNav();
+            renderMenu();
+            initScrollSpy();
+        });
+    </script>
+</body>
+</html>
